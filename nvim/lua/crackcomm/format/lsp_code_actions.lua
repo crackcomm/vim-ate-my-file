@@ -42,11 +42,20 @@ local function apply_code_action(client, bufnr, kind, on_complete)
 end
 
 function M.apply_code_actions(client, bufnr, on_complete)
-  local code_actions = capabilities.supported_code_actions(client, {
-    "source.addMissingImports",
-    "source.organizeImports",
-    "source.removeUnusedImports",
-  })
+  local code_actions
+  if client.name ~= "ts_ls" then
+    code_actions = {
+      "source.addMissingImports",
+      "source.organizeImports",
+      "source.removeUnusedImports",
+    }
+  else
+    code_actions = {
+      "source.addMissingImports",
+    }
+  end
+
+  code_actions = capabilities.supported_code_actions(client, code_actions)
 
   -- If no special code actions are supported, perform a standard format.
   if #code_actions == 0 then
