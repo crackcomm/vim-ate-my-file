@@ -57,6 +57,8 @@ local function clear_default_keymaps()
   }) do
     vim.keymap.del("n", bind)
   end
+
+  vim.keymap.set("v", "K", "<Esc>", { noremap = true, silent = true })
 end
 
 return function()
