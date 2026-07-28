@@ -51,7 +51,7 @@ function M.setup()
         -- This prevents Neovim from jumping to the bottom of the file on undo
         -- when Neoformat replaces the entire buffer.
         local line = vim.api.nvim_get_current_line()
-        vim.api.nvim_set_current_line(line)
+        pcall(vim.api.nvim_set_current_line, line)
         pcall(vim.cmd, "undojoin")
         vim.cmd("keepjumps Neoformat")
       end

@@ -4,7 +4,7 @@ local M = {}
 ---
 --- @param bufnr number: buffer number
 function M.write(bufnr)
-  vim.api.nvim_buf_call(bufnr, function()
+  pcall(vim.api.nvim_buf_call, bufnr, function()
     vim.cmd.write()
   end)
 end
