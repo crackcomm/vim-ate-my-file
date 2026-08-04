@@ -1,7 +1,8 @@
 { pkgs, ... }:
 {
-  environment.systemPackages = [
-    (pkgs.python314.withPackages (ps: [ ]))
-    pkgs.tokn
+  environment.systemPackages = with pkgs; [
+    (python314.withPackages (ps: [ ]))
+    tokn
+    gh
   ];
 }
