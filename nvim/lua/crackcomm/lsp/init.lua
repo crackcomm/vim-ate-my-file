@@ -1,7 +1,7 @@
 local override = require("crackcomm.lsp.override")
 
 local servers = {
-  pyright = require("crackcomm.lsp.config.pyright"),
+  ty = require("crackcomm.lsp.config.ty"),
   clangd = require("crackcomm.lsp.config.clangd"),
   gopls = require("crackcomm.lsp.config.gopls"),
   ts_ls = require("crackcomm.lsp.config.ts_ls"),
