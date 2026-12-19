@@ -1,7 +1,6 @@
 local autocmd = require("crackcomm.common.autocmd").autocmd
 local telescope_mapper = require("crackcomm.telescope.handler")
 local handlers = require("crackcomm.lsp.handlers")
-local inlay_hints = require("crackcomm.lsp.inlay")
 local capabilities = require("crackcomm.lsp.capabilities")
 
 local autocmd_clear = vim.api.nvim_clear_autocmds
@@ -64,8 +63,6 @@ local custom_attach = function(client, bufnr)
     })
     autocmd({ "CursorMoved", augroup_highlight, vim.lsp.buf.clear_references, bufnr })
   end
-
-  inlay_hints(client, bufnr)
 end
 
 local updated_capabilities = vim.lsp.protocol.make_client_capabilities()

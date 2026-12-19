@@ -2,7 +2,6 @@ return {
   {
     "neovim/nvim-lspconfig",
     dependencies = {
-      "ofirgall/inlay-hints.nvim",
       "williamboman/mason.nvim",
       "williamboman/mason-lspconfig.nvim",
     },
