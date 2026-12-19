@@ -40,7 +40,7 @@ local function register_filetypes()
   -- Enable comment continuation on `o`/<CR> for languages whose ftplugin
   -- does not set the `r` and `o` flags in `formatoptions` by default.
   vim.api.nvim_create_autocmd("FileType", {
-    pattern = { "go", "python" },
+    pattern = { "go", "python", "bzl" },
     callback = function()
       vim.cmd("setlocal formatoptions+=ro")
     end,
