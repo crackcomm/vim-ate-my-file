@@ -40,8 +40,6 @@ return {
     end,
   },
 
-  "jose-elias-alvarez/nvim-lsp-ts-utils",
-
   {
     "smjonas/inc-rename.nvim",
     dependencies = { "folke/snacks.nvim" },
