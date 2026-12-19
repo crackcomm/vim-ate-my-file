@@ -38,7 +38,9 @@
     Delegate = "cpu cpuset io memory pids";
   };
 
-  systemd.user.extraConfig = "DefaultLimitNPROC=infinity";
+  systemd.user.settings.Manager = {
+    DefaultLimitNPROC = "infinity";
+  };
   systemd.services.docker.serviceConfig.LimitNPROC = "infinity";
 
   systemd.user.services.docker.serviceConfig.ExecStart = lib.mkForce [
