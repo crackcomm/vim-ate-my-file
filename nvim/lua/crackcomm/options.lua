@@ -4,6 +4,9 @@ local g = vim.g
 g.mapleader = ","
 g.maplocalleader = "\\"
 
+-- Disable rust.vim from overriding indentation (defaults to 4 spaces)
+g.rust_recommended_style = 0
+
 o.backup = true
 o.backupdir = vim.fn.expand("~/.cache/nvim/backup")
 
