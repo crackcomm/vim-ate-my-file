@@ -109,9 +109,9 @@ cmp.setup({
     -- { name = "nvim_lua" },
     { name = "luasnip" },
     -- { name = "eruby" },
-  }, {
     { name = "path" },
     { name = "buffer", keyword_length = 3 },
+  }, {
   }, {
     -- { name = "gh_issues" },
   }),
