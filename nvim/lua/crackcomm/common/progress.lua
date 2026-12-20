@@ -7,7 +7,7 @@ function M.create_reporter(client, total_steps, title)
   local handle = progress.handle.create({
     title = title,
     message = "Initializing...",
-    lsp_client = client,
+    lsp_client = { name = client.name },
     percentage = 0,
   })
 
