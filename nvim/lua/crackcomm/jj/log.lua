@@ -16,6 +16,7 @@ return function(opts)
 
   local cmd = {
     "jj",
+    "--ignore-working-copy",
     "log",
     "-r=" .. opts.rev,
     "--no-pager",
@@ -23,6 +24,11 @@ return function(opts)
     "-T",
     'change_id.shortest(7) ++ " " ++ description.first_line() ++ "\n"',
   }
+
+  if opts.file then
+    cmd[#cmd + 1] = "--"
+    cmd[#cmd + 1] = opts.file
+  end
 
   local lines = ts_utils.get_os_command_output(cmd, opts.cwd)
 
@@ -41,7 +47,7 @@ return function(opts)
 
   local diff_previewer = previewers.new_termopen_previewer({
     get_command = function(entry)
-      return { "jj", "diff", "--color=always", "-r", entry.value }
+      return { "jj", "--ignore-working-copy", "diff", "--color=always", "-r", entry.value }
     end,
   })
 

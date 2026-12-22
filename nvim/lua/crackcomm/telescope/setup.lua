@@ -159,6 +159,7 @@ local extensions_to_load = {
   "fzf",
   "dap",
   "frecency",
+  "jj",
 }
 for _, ext in ipairs(extensions_to_load) do
   pcall(telescope.load_extension, ext) -- Use pcall for safety

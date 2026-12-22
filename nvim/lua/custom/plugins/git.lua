@@ -1,6 +1,7 @@
 return {
   {
-    "lewis6991/gitsigns.nvim",
+    "crackcomm/gitsigns.nvim",
+    name = "gitsigns.nvim",
     config = function()
       local gs = require("gitsigns")
       gs.setup({
@@ -45,12 +46,12 @@ return {
     end,
   },
   -- "rhysd/git-messenger.vim",
-  {
-    "FabijanZulj/blame.nvim",
-    config = function()
-      require("blame").setup({
-        format_fn = require("blame.formats.default_formats").date_message,
-      })
-    end,
-  },
+  -- {
+  --   "FabijanZulj/blame.nvim",
+  --   config = function()
+  --     require("blame").setup({
+  --       format_fn = require("blame.formats.default_formats").date_message,
+  --     })
+  --   end,
+  -- },
 }
